@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Portal | Students</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .management-toolbar {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+            flex-wrap: nowrap;
+        }
+
+        .btn-tool {
+            flex: 1;
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 10px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #555;
+            transition: 0.3s;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-tool:hover {
+            background: #f8f9fa;
+            border-color: #ccc;
+        }
+
+        .btn-tool.active {
+            background: #d53369;
+            color: #fff;
+            border-color: #d53369;
+        }
+
+        .btn-add-new {
+            background: #d53369;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-add-new:hover {
+            background: #c02b5e;
+        }
+
+        .table-container {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #fafafa;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        th,
+        td {
+            padding: 16px;
+            text-align: left;
+        }
+
+        th {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: 0.2s;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .status-radio-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .status-radio {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .status-radio:hover {
+            background: #f0f0f0;
+        }
+
+        .present-label {
+            color: #2ecc71;
+            font-weight: 500;
+        }
+
+        .absent-label {
+            color: #ff4757;
+            font-weight: 500;
+        }
+
+        .btn-smart-fill {
+            background: #fff;
+            color: #d53369;
+            border: 1px solid #d53369;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-smart-fill:hover {
+            background: #feeef2;
+        }
+
+        .stat-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-warning {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .badge-danger {
+            background: #ffebee;
+            color: #c62828;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <div class="brand-logo"><img src="https://via.placeholder.com/40" style="border-radius: 50%;"></div>
+            <div class="brand-text">
+                <h3>NORTHERN UNIVERSITY</h3><span>Faculty Portal</span>
+            </div>
+        </div>
+        <div class="nav-profile">
+            <span>Welcome back, <strong>Dr. Sarah Ahmed</strong></span>
+            <div class="notification-bell"><i class="fas fa-bell"></i></div>
+            <div class="theme-toggle"><i class="fas fa-moon"></i></div>
+            <div class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="profile-card">
+            <div class="profile-header">
+                <div class="faculty-profile-img">DSA</div>
+                <h3>Dr. Sarah Ahmed</h3>
+                <span class="student-id">FC2024001</span>
+                <span class="designation-badge">Associate Professor</span>
+            </div>
+            <div class="profile-details" style="text-align: center;">
+                <div class="detail-item"><label>Department</label>
+                    <p>Computer Science & Engineering</p>
+                </div>
+                <div class="detail-item"><label>Experience</label>
+                    <p>8 years</p>
+                </div>
+                <div class="mini-stats">
+                    <div class="mini-stat-item">
+                        <h4 id="sidebar-courses">4</h4><span>Courses</span>
+                    </div>
+                    <div class="mini-stat-item">
+                        <h4 id="sidebar-students">120</h4><span>Students</span>
+                    </div>
+                </div>
+            </div>
+            <div class="quick-actions-card">
+                <h4>Quick Actions</h4>
+                <a href="faculty_assignments.html" class="action-btn" style="text-decoration: none;"><i
+                        class="fas fa-plus-circle"></i> Create Assignment</a>
+                <a href="faculty_students.html" class="action-btn" style="text-decoration: none;"><i
+                        class="fas fa-user-check"></i> Mark Attendance</a>
+                <a href="faculty_notices.html" class="action-btn" style="text-decoration: none;"><i
+                        class="fas fa-bullhorn"></i> Post Notice</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-tabs">
+                <a href="faculty_dashboard.html" class="tab">Overview</a>
+                <a href="faculty_courses.html" class="tab">Courses</a>
+                <a href="faculty_students.html" class="tab active">Students</a>
+                <a href="faculty_schedule.html" class="tab">Schedule</a>
+            </div>
+
+            <!-- Header -->
+            <div class="page-header">
+                <h2 class="page-title">Student Management</h2>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="management-toolbar">
+                <button class="btn-tool active" data-view="view-list" onclick="switchView('view-list')">View All
+                    Students</button>
+                <button class="btn-tool" data-view="view-attendance" onclick="switchView('view-attendance')">Mark
+                    Attendance</button>
+                <button class="btn-tool" data-view="view-report" onclick="switchView('view-report')">View Attendance
+                    Report</button>
+                <button class="btn-tool" data-view="view-notification" onclick="switchView('view-notification')">Send
+                    Notifications</button>
+            </div>
+
+            <!-- View: Student List -->
+            <div id="view-list" class="view-section">
+                <div class="filter-bar" style="margin-bottom: 20px;">
+                    <select class="form-select"
+                        style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; min-width: 200px;">
+                        <option>Select Course: CSE401</option>
+                        <option>Select Course: CSE301</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student Name</th>
+                                <th>Department</th>
+                                <th>Attendance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- View: Attendance Marking -->
+            <div id="view-attendance" class="view-section" style="display: none;">
+                <div class="filter-bar"
+                    style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <input type="date" id="attDate" class="form-input"
+                            style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                        <select class="form-select" style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                            <option>CSE401 - Software Engineering</option>
+                        </select>
+                        <button class="btn-smart-fill" onclick="markRemainingPresent()">
+                            <i class="fas fa-magic"></i> Mark Remaining as Present
+                        </button>
+                    </div>
+                    <button class="btn-add-new" onclick="saveAttendance()"><i class="fas fa-save"></i> Save
+                        Attendance</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Detail</th>
+                                <th style="text-align: center;">Status (Mark Absent Students First)</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- View: Attendance Report -->
+            <div id="view-report" class="view-section" style="display: none;">
+                <div class="filter-bar" style="margin-bottom: 20px; display: flex; gap: 15px;">
+                    <select class="form-select" style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                        <option>All Semesters</option>
+                        <option>Spring 2024</option>
+                    </select>
+                    <select class="form-select" style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                        <option>Section A</option>
+                        <option>Section B</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <h4 style="padding: 15px; margin: 0; background: #f8f9fa; border-bottom: 1px solid #eee;">Cumulative
+                        Attendance Report</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Total Classes</th>
+                                <th>Attended</th>
+                                <th>Percentage</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <h4 style="padding: 15px; margin: 0; background: #f8f9fa; border-bottom: 1px solid #eee;">Recent
+                        Attendance Logs</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Course</th>
+                                <th>Section</th>
+                                <th>Present/Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- View: Notifications -->
+            <div id="view-notification" class="view-section" style="display: none;">
+                <div
+                    style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #eee; max-width: 600px; margin: 0 auto;">
+                    <h3 style="margin-top: 0; margin-bottom: 20px;">Send Notification</h3>
+
+                    <!-- Search Bar -->
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 500;">
+                            <i class="fas fa-search"></i> Search Student by ID or Name
+                        </label>
+                        <input type="text" id="studentSearch" placeholder="e.g., ST2024001 or John Doe"
+                            oninput="filterStudents()"
+                            style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.9rem;">
+                        <small style="color: #888; font-size: 0.75rem; display: block; margin-top: 5px;">
+                            Type to filter the recipient list below
+                        </small>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 500;">Recipient</label>
+                        <select id="notifRecipient"
+                            style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                            <option value="all">All Students (CSE401)</option>
+                            <!-- Dynamically populated with individual students -->
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 500;">Subject</label>
+                        <input type="text" id="notifSubject" placeholder="e.g., Class Cancelled"
+                            style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 500;">Message</label>
+                        <textarea id="notifMessage" rows="5" placeholder="Type your message here..."
+                            style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;"></textarea>
+                    </div>
+                    <button class="btn-add-new" style="width: 100%; justify-content: center;"
+                        onclick="sendNotification()">Send Message</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="addStudentModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(2px);">
+        <div style="background: #fff; padding: 30px; border-radius: 12px; width: 500px;">
+            <h3 style="margin-top: 0; margin-bottom: 20px;">Edit Student</h3>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Full Name</label>
+                <input type="text" id="newStudentName"
+                    style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Student ID</label>
+                <input type="text" id="newStudentId" readonly
+                    style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #f8f9fa;">
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Section</label>
+                <select id="newStudentSection"
+                    style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                    <option value="A">Section A</option>
+                    <option value="B">Section B</option>
+                    <option value="C">Section C</option>
+                </select>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                <div class="form-group">
+                    <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Current
+                        CGPA</label>
+                    <input type="number" id="newStudentCGPA" step="0.01"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <div class="form-group">
+                    <label style="display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px;">Attendance
+                        %</label>
+                    <input type="number" id="newStudentAttendance"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button id="modalSubmitBtn" onclick="saveEdit()"
+                    style="flex: 1; background: #d53369; color: #fff; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 500;">Save
+                    Changes</button>
+                <button onclick="closeModal()"
+                    style="flex: 1; background: #eee; color: #333; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 500;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'uni_users_db';
+        let students = [];
+
+        function initStudentData() {
+            const db = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            students = db.filter(u => u.role === 'student').map(s => ({
+                id: s.id,
+                name: s.name,
+                dept: s.dept || 'CSE',
+                section: s.section || 'A',
+                cgpa: s.cgpa || '0.00',
+                attendance: s.attendance || (Math.floor(Math.random() * 20) + 80).toString()
+            }));
+            renderStudents();
+            updateMiniStats();
+        }
+
+        function renderStudents() {
+            const tbody = document.getElementById('student-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            students.forEach((student, index) => {
+                const initials = student.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                tbody.insertAdjacentHTML('beforeend', `
+                    <tr>
+                        <td>${student.id}</td>
+                        <td><div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 32px; height: 32px; background: #e3f2fd; color: #1976d2; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600;">${initials}</div>
+                            ${student.name}
+                        </div></td>
+                        <td>${student.dept}</td><td>${student.attendance}%</td>
+                        <td>
+                            <button onclick="openEditModalByIndex(${index})" style="border: none; background: none; color: #666; cursor: pointer;"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteStudent(${index})" style="border: none; background: none; color: #ff4757; cursor: pointer; margin-left: 10px;"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>`);
+            });
+        }
+
+        function renderAttendanceList() {
+            const tbody = document.getElementById('attendance-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            students.forEach((student, index) => {
+                tbody.insertAdjacentHTML('beforeend', `
+                <tr>
+                    <td><div style="font-weight: 500;">${student.name}</div><div style="font-size: 0.75rem; color: #888;">${student.id}</div></td>
+                    <td style="text-align: center;"><div class="status-radio-group">
+                        <label class="status-radio"><input type="radio" name="att_${index}" value="present"><span class="present-label">Present</span></label>
+                        <label class="status-radio"><input type="radio" name="att_${index}" value="absent"><span class="absent-label">Absent</span></label>
+                    </div></td>
+                    <td><input type="text" placeholder="Add remark..." style="padding: 8px; border: 1px solid #eee; border-radius: 6px; width: 100%;"></td>
+                </tr>`);
+            });
+        }
+
+        function renderAttendanceReport() {
+            const tbody = document.getElementById('report-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            students.forEach(student => {
+                const att = parseInt(student.attendance);
+                const statusBadge = att >= 85 ? '<span class="stat-badge badge-success">Good</span>' :
+                    (att >= 75 ? '<span class="stat-badge badge-warning">Fair</span>' :
+                        '<span class="stat-badge badge-danger">Shortage</span>');
+                tbody.insertAdjacentHTML('beforeend', `
+                    <tr>
+                        <td><div style="font-weight: 500;">${student.name}</div><div style="font-size: 0.75rem; color: #888;">${student.id}</div></td>
+                        <td>45</td><td>${Math.round(45 * att / 100)}</td>
+                        <td style="font-weight: 600;">${att}%</td>
+                        <td>${statusBadge}</td>
+                    </tr>`);
+            });
+            renderAttendanceLogs();
+        }
+
+        function renderAttendanceLogs() {
+            const logBody = document.getElementById('log-table-body');
+            if (!logBody) return;
+            logBody.innerHTML = '';
+
+            const totalStudents = students.length;
+            const dates = ['2024-03-15', '2024-03-12', '2024-03-08', '2024-03-05'];
+
+            dates.forEach((date, idx) => {
+                const presentCount = Math.floor(totalStudents * (0.85 + Math.random() * 0.12));
+                const section = idx % 2 === 0 ? 'Section A' : 'Section B';
+                logBody.insertAdjacentHTML('beforeend', `
+                    <tr>
+                        <td>${date}</td>
+                        <td>CSE401</td>
+                        <td>${section}</td>
+                        <td style="font-weight: 500;">${presentCount}/${totalStudents}</td>
+                        <td><button class="btn-tool" style="padding: 4px 10px;" onclick="viewLogDetails('${date}', 'CSE401', '${section}', ${presentCount}, ${totalStudents})">View Details</button></td>
+                    </tr>`);
+            });
+        }
+
+        function viewLogDetails(date, course, section, present, total) {
+            const absent = total - present;
+            const percentage = ((present / total) * 100).toFixed(1);
+            alert(`Attendance Log Details\n\nDate: ${date}\nCourse: ${course}\nSection: ${section}\n\nPresent: ${present}\nAbsent: ${absent}\nTotal Students: ${total}\nAttendance Rate: ${percentage}%`);
+        }
+
+        function markRemainingPresent() {
+            students.forEach((_, index) => {
+                const radios = document.getElementsByName(`att_${index}`);
+                if (!radios[0].checked && !radios[1].checked) radios[0].checked = true;
+            });
+            alert('Remaining students marked as Present!');
+        }
+
+        function saveAttendance() {
+            alert('Attendance Saved Successfully!');
+            renderAttendanceReport();
+            switchView('view-report');
+        }
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.style.display = 'none');
+            document.getElementById(viewId).style.display = 'block';
+            document.querySelectorAll('.btn-tool').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.querySelector(`button[data-view="${viewId}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            if (viewId === 'view-attendance') renderAttendanceList();
+            if (viewId === 'view-report') renderAttendanceReport();
+            if (viewId === 'view-notification') renderRecipientList();
+        }
+
+        function renderRecipientList() {
+            const select = document.getElementById('notifRecipient');
+            if (!select) return;
+
+            // Clear existing options except "All Students"
+            select.innerHTML = '<option value="all">All Students (CSE401)</option>';
+
+            // Add individual students
+            students.forEach((student, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${student.name} (${student.id})`;
+                select.appendChild(option);
+            });
+        }
+
+        function filterStudents() {
+            const searchTerm = document.getElementById('studentSearch').value.toLowerCase();
+            const select = document.getElementById('notifRecipient');
+            if (!select) return;
+
+            // Clear and rebuild the list
+            select.innerHTML = '<option value="all">All Students (CSE401)</option>';
+
+            // Filter and add matching students
+            students.forEach((student, index) => {
+                const matchesId = student.id.toLowerCase().includes(searchTerm);
+                const matchesName = student.name.toLowerCase().includes(searchTerm);
+
+                if (searchTerm === '' || matchesId || matchesName) {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = `${student.name} (${student.id})`;
+                    select.appendChild(option);
+                }
+            });
+
+            // Auto-select first student if only one match
+            if (select.options.length === 2 && searchTerm !== '') {
+                select.selectedIndex = 1;
+            }
+        }
+
+        function updateMiniStats() {
+            const miniStats = document.querySelectorAll('.mini-stat-item h4');
+            if (miniStats.length >= 2) {
+                miniStats[0].innerText = "4";
+                miniStats[1].innerText = students.length;
+            }
+        }
+
+        let editIndex = null;
+        const modal = document.getElementById('addStudentModal');
+        function closeModal() { modal.style.display = 'none'; }
+
+        function deleteStudent(index) {
+            if (confirm("Delete this student?")) {
+                students.splice(index, 1);
+                renderStudents(); updateMiniStats();
+            }
+        }
+
+        function openEditModalByIndex(index) {
+            editIndex = index;
+            const student = students[index];
+            document.getElementById('newStudentId').value = student.id;
+            document.getElementById('newStudentName').value = student.name;
+            document.getElementById('newStudentSection').value = student.section || 'A';
+            document.getElementById('newStudentCGPA').value = student.cgpa;
+            document.getElementById('newStudentAttendance').value = student.attendance;
+            modal.style.display = 'flex';
+        }
+
+        function saveEdit() {
+            if (editIndex !== null) {
+                students[editIndex].name = document.getElementById('newStudentName').value;
+                students[editIndex].section = document.getElementById('newStudentSection').value;
+                students[editIndex].cgpa = document.getElementById('newStudentCGPA').value;
+                students[editIndex].attendance = document.getElementById('newStudentAttendance').value;
+                renderStudents(); closeModal();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initStudentData();
+            const cu = JSON.parse(localStorage.getItem('currentUser')) || {};
+            document.querySelectorAll('.nav-profile strong, .profile-header h3').forEach(el => el.innerText = cu.name || "Dr. Sarah Ahmed");
+            document.querySelectorAll('.student-id').forEach(el => el.innerText = cu.id || "FC2024001");
+            document.querySelectorAll('.faculty-profile-img').forEach(el => el.innerText = (cu.name || "SA").split(' ').map(n => n[0]).join(''));
+        });
+
+        // Theme and Logout logic... (simplified for brevity, identical to previous)
+        document.querySelector(".logout-btn").addEventListener("click", () => window.location.href = "index.html");
+
+        function sendNotification() {
+            const recipient = document.getElementById('notifRecipient').value;
+            const subject = document.getElementById('notifSubject').value;
+            const message = document.getElementById('notifMessage').value;
+
+            if (!subject || !message) {
+                alert('Please fill in both subject and message!');
+                return;
+            }
+
+            // Get current user (faculty)
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
+            const facultyName = currentUser.name || 'Faculty';
+
+            // Create notification object
+            const notification = {
+                id: Date.now(),
+                subject: subject,
+                message: message,
+                from: facultyName,
+                date: new Date().toLocaleDateString(),
+                time: new Date().toLocaleTimeString(),
+                read: false
+            };
+
+            // Get existing notifications
+            let notifications = JSON.parse(localStorage.getItem('uni_notifications') || '[]');
+
+            let recipientText;
+            if (recipient === 'all') {
+                // Send to all students
+                students.forEach(student => {
+                    const studentNotif = { ...notification, recipientId: student.id, recipientName: student.name };
+                    notifications.push(studentNotif);
+                });
+                recipientText = `all ${students.length} students`;
+            } else {
+                // Send to individual student
+                const studentIndex = parseInt(recipient);
+                const student = students[studentIndex];
+                const studentNotif = { ...notification, recipientId: student.id, recipientName: student.name };
+                notifications.push(studentNotif);
+                recipientText = `${student.name} (${student.id})`;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('uni_notifications', JSON.stringify(notifications));
+
+            alert(`Notification sent to ${recipientText}!\n\nSubject: ${subject}\nMessage: ${message}`);
+
+            // Clear form
+            document.getElementById('notifSubject').value = '';
+            document.getElementById('notifMessage').value = '';
+        }
+    </script>
+</body>
+
+</html>
